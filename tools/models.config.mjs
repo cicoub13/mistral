@@ -1,0 +1,20 @@
+// Réglages par modèle. yaw/roll (degrés) amènent le nez vers -Z ; len = longueur réelle en mètres ; drop/pick reçoivent chaque pièce connexe.
+const cockpit = /seat|panel|adi|_ai|alt|asi|fuel|ka51|press|accel|mfd|swi|uhf|rad|tuy|fai|com|ale|inf|NON|MFD|vsi|turn|divers|gmeter|hud|tacan|trim|clock/i;
+export default {
+  rafale: { title: 'Dassault Rafale', author: 'quick_loop', uid: 'd8bbfb0970ca4128b73e7e5364828fd3', yaw: 180, roll: 23.6, len: 15.3, x: -0.28, tris: 30000, drop: (e) => /^Cylindre00[3789]/.test(e.node) || (e.node.startsWith('Bo') && e.tris < 100),
+    pick: (e) => (e.node.startsWith('Objet002') ? (e.mid[0] > 0 ? 'canardR' : 'canardL') : e.node.startsWith('Objet003') ? (e.mid[0] > 0 ? 'elevR' : 'elevL') : e.node.startsWith('Objet_low') ? 'rudder' : null), cut: (e) => e.node.startsWith('Objet001') && ((x, y, z) => (Math.abs(x) > 1.12 && z > -3.1 && z < -0.78 && y > -0.82 && y < -0.42 ? (x > 0 ? 'canardR' : 'canardL') : null)), pivots: 'auto' },
+  m2000: { title: 'mirage2000', author: 'helijah', uid: '5RA9V5uNl1xk6ss3PeYUNulgL1H', yaw: -90, len: 14.4, tris: 24000, drop: (e) => (e.mid[1] < -1.4 && e.node !== 'Object_13') || Math.max(...e.size) < 0.12 },
+  typhoon: { title: 'Eurofighter Typhoon Game Prop', author: 'robnewman76', uid: '01d9a26a89dc4a17a9fa4c4c1f7ac39f', yaw: 180, len: 16, y: 0.9, tris: 20000, parts: { canardL: /LeftCanard/, canardR: /RightCanard/, elevL: /LeftStabilon/, elevR: /RightStabilon/ }, pivots: 'auto' },
+  su27: { title: 'Sukhoi Su-27 Flanker', author: 'Abang Asyraaf', uid: '1ad34bf074b041ddb7416d011abc5aed', yaw: 180, len: 21.9, tris: 16000, error: 0.02, smooth: 42, nodes: /(Cylinder\.002|Cube\.00[134]|Circle\.00[23]|Body BP\.002)\// },
+  mirage5: { title: 'Dassault Mirage 5', author: 'helijah', uid: 'f0773e28da464309957c942543564305', yaw: -90, len: 15.6, tris: 9000, drop: (e) => e.mid[1] < -1.2 || (e.mid[1] > 0.7 && e.mid[2] < -1.8) || /interio|glass|trans/i.test(e.mat) || cockpit.test(e.mat) || Math.max(...e.size) < 0.2 },
+  tu95: { title: 'Tupolev Tu-95 "Bear"', author: 'helijah', uid: 'c0f87ce4c461451a96e9d0a0990831b3', yaw: -90, len: 49, tris: 14000, drop: (e) => (e.mid[1] < -3.95 && e.tris !== 100) || /interior/.test(e.mat) || cockpit.test(e.mat), pick: (e) => (e.tris === 100 ? 'prop' + (e.mid[0] > 0 ? 'R' : 'L') + (Math.abs(e.mid[0]) > 9.9 ? '2' : '1') : null), pivots: 'auto' },
+  tu22: { title: 'Tupolev-Tu22-Blinder', author: 'helijah', uid: 'eb6fe03160f943c4adc5c731a435124e', yaw: -90, len: 42, tris: 9000, ground: true, drop: (e) => /interior/.test(e.mat) || cockpit.test(e.mat) },
+  transall: { title: 'C160-Transall', author: 'helijah', uid: '5d8d2c72bf5542a4a6e00684887da15d', yaw: -90, len: 32.4, tris: 14000, drop: (e) => (e.mid[1] < -4.4 && e.tris > 1000) || /interio/.test(e.mat) || cockpit.test(e.mat), pick: (e) => (e.mid[2] < -6.3 && e.mid[2] > -7.2 && Math.abs(Math.abs(e.mid[0]) - 5.2) < 3 && Math.abs(e.mid[1] + 1.72) < 3 && e.size[2] < 0.7 ? (e.mid[0] > 0 ? 'propR' : 'propL') : null), pivots: 'auto' },
+  mi24: { title: 'Mi-24 Hind', author: "Duane's Mind", uid: '004d68143e1a4df88e136dbc0a05f181', yaw: 180, len: 21, tris: 9000, parts: { rotor: /Top_Rotor/, tail: /Tail_Rotor/ }, pivots: 'auto' },
+  ddg: { title: '1:1 Low poly US NAVY DDG-51 USS Arleigh Burke', author: 'Yi Tsung Lee', uid: '17be09c31c6047e4a5969b68c29eba03', yaw: 180, len: 153.8, tris: 24000, keepY: true, tex: 1024 },
+  tanker: { title: 'Tanker Ship', author: 'Art Blender', uid: '96ebf61af42b4062ae98a6ad848e1a25', yaw: 0, len: 150, tris: 16000, error: 0.01, smooth: 35, keepY: true },
+  ural: { title: 'Ural 4320', author: 'Brout', uid: 'f953c51a5dbc4a15949f4dcc0905c4e8', yaw: 180, len: 7.6, tris: 4200, ground: true, tex: 512 },
+  kamaz: { title: 'Kamaz 5330', author: 'Brout', uid: 'e86a62f4b8c84e03b2c6e32c51474bc7', yaw: 180, len: 7.1, tris: 5000, ground: true, tex: 512 },
+  cuve: { title: 'old oil tank .1', author: 'Kwon_Hyuk', uid: '2771d6fa8d2d4582b3d8d551fd83dbcc', yaw: 0, len: 46, tris: 5000, ground: true },
+  chem: { title: 'Chemical tank', author: 'Mkc', uid: '63c001e74ff5402fbcf1338479c9c0c5', yaw: 0, len: 24, tris: 5000, ground: true },
+};
